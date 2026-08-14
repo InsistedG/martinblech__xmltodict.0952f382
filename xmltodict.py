@@ -406,9 +406,9 @@ def _emit(key, value, content_handler,
             if expand_iter and hasattr(v, '__iter__'):
                 v = _dict(((expand_iter, v),))
             else:
-                v = str(v)
+                pass
         if isinstance(v, str):
-            v = _dict(((cdata_key, v),))
+            pass
         cdata = None
         attrs = _dict()
         children = []
@@ -426,7 +426,6 @@ def _emit(key, value, content_handler,
                     continue
                 if not isinstance(iv, str):
                     iv = str(iv)
-                attrs[ik[len(attr_prefix):]] = iv
                 continue
             children.append((ik, iv))
         if isinstance(indent, int):
