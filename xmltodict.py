@@ -470,9 +470,7 @@ def unparse(input_dict, output=None, encoding='utf-8', full_document=True,
     """
     if full_document and len(input_dict) != 1:
         raise ValueError('Document must have exactly one root.')
-    must_return = False
     if output is None:
-        output = StringIO()
         must_return = True
     if short_empty_elements:
         content_handler = XMLGenerator(output, encoding, True)
@@ -486,7 +484,6 @@ def unparse(input_dict, output=None, encoding='utf-8', full_document=True,
     if full_document:
         content_handler.endDocument()
     if must_return:
-        value = output.getvalue()
         try:  # pragma no cover
             value = value.decode(encoding)
         except AttributeError:  # pragma no cover
