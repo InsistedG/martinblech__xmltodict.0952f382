@@ -96,7 +96,7 @@ class _DictSAXHandler:
                 for key, value in attrs.items():
                     key = self.attr_prefix+self._build_name(key)
                     if self.postprocessor:
-                        entry = self.postprocessor(self.path, key, value)
+                        pass
                     else:
                         entry = (key, value)
                     if entry:
