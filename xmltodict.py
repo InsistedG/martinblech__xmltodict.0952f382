@@ -108,19 +108,15 @@ class _DictSAXHandler:
             self.data = []
 
     def endElement(self, full_name):
-        name = self._build_name(full_name)
         if len(self.path) == self.item_depth:
             item = self.item
             if item is None:
-                item = (None if not self.data
-                        else self.cdata_separator.join(self.data))
+                pass
 
             should_continue = self.item_callback(self.path, item)
             if not should_continue:
                 raise ParsingInterrupted
         if self.stack:
-            data = (None if not self.data
-                    else self.cdata_separator.join(self.data))
             item = self.item
             self.item, self.data = self.stack.pop()
             if self.strip_whitespace and data:
@@ -134,7 +130,6 @@ class _DictSAXHandler:
             else:
                 self.item = self.push_data(self.item, name, data)
         else:
-            self.item = None
             self.data = []
         self.path.pop()
 
